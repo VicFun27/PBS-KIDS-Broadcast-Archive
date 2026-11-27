@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PBS KIDS Broadcast Archive</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="PBS KIDS Broadcast Archive home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span><span class="dot dot-blue"></span>
+        </span>
+        <span>
+          <strong>PBS KIDS</strong>
+          <small>Broadcast Archive</small>
+        </span>
+      </a>
+
+      <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#schedule">Schedule</a>
+        <a href="#stations">Stations</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="schedule">
+      <div>
+        <p class="eyebrow">Daily broadcast listings</p>
+        <h1>Explore the archive</h1>
+      </div>
+
+      <div class="date-controls" aria-label="Schedule date controls">
+        <button id="previous-day" type="button" aria-label="Previous day">‹</button>
+        <label>
+          <span>Viewing schedule for</span>
+          <input id="schedule-date" type="date" min="1999-09-06">
+        </label>
+        <button id="next-day" type="button" aria-label="Next day">›</button>
+      </div>
+    </section>
+
+    <section class="schedule-shell" aria-label="Schedule">
+      <div class="tabs" role="tablist" aria-label="Schedule type">
+        <button class="tab active" id="tab-national" type="button" role="tab" aria-selected="true" aria-controls="panel-national" data-panel="national">
+          <span>National</span>
+        </button>
+        <button class="tab" id="tab-local" type="button" role="tab" aria-selected="false" aria-controls="panel-local" data-panel="local">
+          <span>Local</span>
+        </button>
+        <button class="tab" id="tab-247" type="button" role="tab" aria-selected="false" aria-controls="panel-247" data-panel="247">
+          <span>PBS KIDS 24/7</span>
+        </button>
+      </div>
+
+      <div class="panel active" id="panel-national" role="tabpanel" aria-labelledby="tab-national">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">National schedule</p>
+            <h2 id="national-date">Monday, September 6, 1999</h2>
+          </div>
+          <span class="status-badge">Archive listing</span>
+        </div>
+        <div class="schedule-grid national-grid" id="national-schedule"></div>
+      </div>
+
+      <div class="panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local" hidden>
+        <div class="panel-heading local-heading">
+          <div>
+            <p class="panel-kicker">Local station schedule</p>
+            <h2 id="local-date">Monday, September 6, 1999</h2>
+          </div>
+          <label class="station-picker">
+            <span>Station</span>
+            <select id="station-select" aria-label="Select PBS station">
+              <option value="WGBH">WGBH — Boston, MA</option>
+              <option value="WNET">WNET — New York, NY</option>
+              <option value="WETA">WETA — Washington, DC</option>
+              <option value="KQED">KQED — San Francisco, CA</option>
+              <option value="KUHT">KUHT — Houston, TX</option>
+            </select>
+          </label>
+        </div>
+        <div class="schedule-grid" id="local-schedule"></div>
+      </div>
+
+      <div class="panel" id="panel-247" role="tabpanel" aria-labelledby="tab-247" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">PBS KIDS 24/7</p>
+            <h2 id="247-date">Monday, September 6, 1999</h2>
+          </div>
+          <span class="status-badge green">24-hour feed</span>
+        </div>
+        <div class="schedule-grid" id="247-schedule"></div>
+      </div>
+    </section>
+
+    <section class="info-strip" id="stations">
+      <div><strong>One archive</strong><span>Three ways to explore</span></div>
+      <div><strong>All stations</strong><span>Local listings by PBS market</span></div>
+      <div><strong>Daily history</strong><span>Starting September 6, 1999</span></div>
+    </section>
+  </main>
+
+  <footer id="about">
+    <div class="footer-brand"><span>PBS KIDS</span> Broadcast Archive</div>
+    <p>An independent archive project. Schedule listings are for historical reference.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
